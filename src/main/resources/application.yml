@@ -1,0 +1,28 @@
+eureka:
+  instance:
+    instance-id: ${spring.application.name}:${server.port}
+    prefer-ip-address: true
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+spring:
+  application:
+    name: customer
+  profiles:
+    active: dev
+  config:
+    import: "optional:configserver:http://localhost:8888"
+  cloud:
+    config:
+      username: admin
+      password: qwer
+  rabbitmq:
+    host: localhost
+    username: admin
+    password: password
+    port: 5672
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
